@@ -1,0 +1,242 @@
+
+.header {
+  background: var(--bg-primary);
+  position: relative;
+  z-index: 100;
+
+  &--sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+    background: var(--bg-primary);
+    box-shadow: 0px 0.1rem 0px 0px var(--shadow-primary);
+    flex-wrap: wrap;
+  }
+
+  &__logo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: end;
+    font-size: 2.1rem;
+    font-weight: bold;
+    color: var(--text-primary);
+  }
+
+  &__theme-toggle {
+    background: none;
+    border: 1px solid var(--border-primary);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-hover);
+    }
+  }
+  &__controls {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 1rem;
+  }
+
+
+}
+
+//NAVBAR
+
+.navbar {
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    padding: 0;
+    margin: 0;
+    gap: 1.2rem;
+  }
+  &__item {
+    a {
+      color: var(--text-primary);
+      text-decoration: none;
+      &:active {
+        color: var(--active);
+      }
+    }
+  }
+}
+
+
+//Animated Underline
+
+.animated-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.09rem;
+    height: 0.1rem;
+    border-radius: 999px;
+    width: 0;
+    background: var(--text-primary);
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.5s ease;
+  }
+  &:hover::after {
+    width: 100%;
+  }
+}
+.control--hamburger {
+  position: relative;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+// .hamburger {
+//   position: relative; // ← ADD THIS
+//   height: 0.3rem;
+//   width: 3rem;
+//   background-color: red;
+//   display: inline-block;
+//   border-radius: 999px;
+//   // Center the hamburger in the button
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+  
+//   &::before, &::after {
+//     content: '';
+//     position: absolute;
+//     height: 0.3rem;
+//     width: 3rem;
+//     background-color: red;
+//     border-radius: 999px;
+//     left: 0;
+//     transition: transform 0.3s ease;
+//   }
+  
+//   &::before {
+//     top: -0.6rem; // Changed from bottom
+//   }
+  
+//   &::after {
+//     top: 0.6rem; 
+//   }
+  
+//   &.is-active {
+//     background-color: transparent;
+    
+//     &::before {
+//       transform: translateY(0.6rem) rotate(45deg);
+//     }
+    
+//     &::after {
+//       transform: translateY(-0.6rem) rotate(-45deg);
+//     }
+//   }
+// }
+
+
+// Mobile menu container
+.mobile-menu {
+  border: 3px solid red;
+  display: none;
+  background: var(--bg-primary);
+  padding: 1rem;
+  &.is-open {
+    display: block;
+  }
+  &__nav {
+    margin-bottom: 1rem;
+    background: pink;
+    
+    .mobile-menu__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      
+      li {
+        margin-bottom: 0.5rem;
+      }
+      
+      a {
+        display: inline-block;
+        padding: 0.75rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        
+        &:hover {
+          background: var(--bg-secondary);
+        }
+      }
+    }
+  }
+  
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border-primary);
+    padding-top: 1rem;
+    
+    .control {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
+
+// Hide/show logic
+.header__controls {
+  .control {
+    &--theme, &--auth {
+      @media (max-width: 768px) {
+        display: none; // Hide on mobile
+      }
+    }
+    
+    &--hamburger {
+      display: none; // Hidden by default
+      
+      @media (max-width: 768px) {
+        display: block; // Show only on mobile
+      }
+    }
+  }
+}
+
+// Hide desktop nav on mobile
+.navbar {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+// .mobile-menu__list {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center; // Center items
+  
+//   a {
+//     display: inline-flex; // Even better for alignment
+//     justify-content: center;
+    
+//     &.animated-underline::after {
+//       left: 0.5rem;
+//       right: 0.5rem;
+//     }
+//   }
+// }

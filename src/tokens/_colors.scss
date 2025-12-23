@@ -1,0 +1,63 @@
+$theme-hue: 210;
+$theme-saturation: 30%;
+
+
+@function theme-color($lightness, $saturation: $theme-saturation) {
+  @return hsl($theme-hue, $saturation, $lightness);
+}
+
+
+$colors: (
+  'primary': theme-color(40%),
+  'secondary': theme-color(60%),
+  'success': hsl(120, 60%, 45%),
+  'danger': hsl(0, 70%, 50%),
+  'warning': hsl(40, 90%, 50%),
+  
+  // Backgrounds
+  'bg-primary': theme-color(98%),
+  'bg-secondary': theme-color(95%),
+  'bg-card': theme-color(95%),
+  
+  // Text
+  'text-primary': theme-color(18%),
+  'text-secondary': theme-color(14%),
+
+  
+  // Borders
+  'border-primary': theme-color(65%),
+  'border-focus': theme-color(38%),
+  
+  // States
+  'hover': theme-color(62%, 33%),
+  'active': theme-color(36%, 16%),
+  
+  // Shadows
+  'shadow-primary': theme-color(90%),
+
+  // disabled
+  'disabled-bg': theme-color(85%),
+    'disabled-text': theme-color(65%),
+
+    // links
+    'link': theme-color(40%),
+    'link-hover': theme-color(30%),
+
+    'overlay': hsla($theme-hue, 50%, 10%, 0.5),
+);
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+} 
+
+@function color($key) {
+  @return map-get($colors, $key);
+}
+
+// @function color($key) {
+//   @if not map-has-key($colors, $key) {
+//     @warn "Color `#{$key}` not found in $colors map.";
+//   }
+//   @return map-get($colors, $key);
+// }

@@ -1,0 +1,58 @@
+
+@use 'tokens/colors';
+@use 'tokens/typography';
+@use 'tokens/spacing';
+
+// Import utilities
+// @use 'utilities/layout';
+// @use 'utilities/text';
+
+// Import components
+@use 'components/buttons/styles' as buttons;
+@use 'components/navbar/styles' as navbar;
+@use 'components/menu-toggle/variant1/styles' as hamburger;
+
+@use 'tokens/examples/styles';
+@import 'normalize.css';
+
+*, *::before, *::after {
+    // box-sizing: border-box;
+    // margin: 0;
+    // padding: 0;
+}
+html {
+    font-size: 62.5%; // 10px/16px = 62.5% -> 1rem = 10px
+    scroll-behavior: smooth;
+    
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
+body {
+    // font-size: 1.6rem; // 16px
+    // line-height: 1.5;
+    // min-height: 100vh;
+    // text-rendering: optimizeSpeed;
+}
+ul, ol {
+    list-style: none;
+}
+button {
+    // background: transparent;
+    // border: none;
+    // font: inherit;
+    // cursor: pointer;
+    // padding: 0;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img, picture, svg, video {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+input, textarea, select {
+    font: inherit;
+}
